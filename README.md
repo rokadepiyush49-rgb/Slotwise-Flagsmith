@@ -66,9 +66,11 @@ A note on our own simulator: its behaviour model, run on 50,000 shoppers per var
 
 ## Screenshots
 
-| Control: flat ₹30 | Variation: load-priced |
-|---|---|
-| ![Control checkout](docs/screenshots/app-control.png) | ![Variation checkout](docs/screenshots/app-load-priced.png) |
+| Control: flat ₹30 | Variation: load-priced | After placing an order |
+|---|---|---|
+| ![Control checkout](docs/screenshots/app-control.png) | ![Variation checkout](docs/screenshots/app-load-priced.png) | ![Order confirmation](docs/screenshots/app-confirmation.png) |
+
+Both versions share the same design: a delivery-app-style checkout with a purple header, rounded cards and a sticky checkout bar. The only differences are the ones the experiment tests: the fees, the riders-free chips and one line explaining them.
 
 ### Experiment results in the Flagsmith dashboard
 
