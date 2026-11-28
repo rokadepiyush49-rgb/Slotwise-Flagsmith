@@ -1,0 +1,61 @@
+{
+  "$comment": "The experiment, as data. scripts/experiment.mjs creates everything below in Flagsmith; scripts/simulate.mjs uses the `simulation` block. Flag, variant and event names must match shared/model.js.",
+  "flag": {
+    "name": "slot_pricing",
+    "description": "Delivery-slot pricing. flat = ₹30 on every slot (control). load_priced = ₹15 off-peak / ₹40 peak, with riders free shown per slot.",
+    "control": "flat",
+    "variants": [{ "key": "load_priced", "value": "load_priced", "weight": 50 }]
+  },
+  "metrics": [
+    {
+      "role": "primary",
+      "name": "Off-peak slot chosen",
+      "description": "Share of exposed shoppers who place an order in an off-peak slot (rider load under 70%). Event offpeak_slot_chosen, fired once at order placement.",
+      "event": "offpeak_slot_chosen",
+      "aggregation": "occurrence",
+      "direction": "up",
+      "expectedDirection": "increase"
+    },
+    {
+      "role": "secondary",
+      "name": "Contribution per shopper (₹, estimate)",
+      "description": "Mean estimated contribution (product margin + delivery fee − rider cost) per exposed shopper. Shoppers who don't order count as ₹0. Cost model published in the README.",
+      "event": "order_placed",
+      "aggregation": "mean",
+      "direction": "up",
+      "expectedDirection": "increase"
+    },
+    {
+      "role": "guardrail",
+      "name": "Order placed",
+      "description": "Share of exposed shoppers who place an order. Pricing incentives must not reduce orders.",
+      "event": "order_placed",
+      "aggregation": "occurrence",
+      "direction": "up",
+      "expectedDirection": "not_decrease"
+    }
+  ],
+  "experiment": {
+    "name": "Load-priced delivery slots",
+    "hypothesis": "If delivery is priced by rider load (₹15 off-peak, ₹40 peak, with riders free shown on each slot) instead of a flat ₹30, then more shoppers will book an off-peak slot (from about 1 in 4 to at least 1 in 3 of those who see the slot picker), because flexible shoppers will move their delivery a few hours to save ₹15. Orders placed should not fall.",
+    "rolloutPercentage": 100
+  },
+  "simulation": {
+    "$comment": "Simulated-shopper behaviour. These are ASSUMPTIONS, not findings: the simulated result can only reflect them. See README > Honest limits.",
+    "shoppers": 800,
+    "preferredSlotShare": {
+      "11-13": 0.1,
+      "13-15": 0.08,
+      "15-17": 0.07,
+      "17-19": 0.25,
+      "19-21": 0.35,
+      "21-23": 0.15
+    },
+    "flexibleShare": 0.35,
+    "slotDistancePenalty": { "flexible": 0.5, "fixed": 2.5 },
+    "priceSensitivityPerRupee": { "min": 0.02, "max": 0.12 },
+    "riderSignalBonus": 0.25,
+    "baseOrderRate": 0.78,
+    "orderRateChangePerRupee": -0.004
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "slotwise",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Can delivery-slot pricing alone move grocery demand off peak? A Flagsmith Experimentation A/B test.",
+  "type": "module",
+  "scripts": {
+    "flagsmith:up": "docker compose -p flagsmith-hackathon -f flagsmith/docker-compose.yml up -d",
+    "flagsmith:down": "docker compose -p flagsmith-hackathon -f flagsmith/docker-compose.yml down",
+    "bootstrap": "node scripts/bootstrap.mjs",
+    "experiment:create": "node scripts/experiment.mjs create",
+    "experiment:start": "node scripts/experiment.mjs start",
+    "experiment:status": "node scripts/experiment.mjs status",
+    "experiment:results": "node scripts/experiment.mjs results",
+    "experiment:reset": "node scripts/experiment.mjs reset",
+    "simulate": "node scripts/simulate.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@flagsmith/flagsmith": "^12.6.0",
+    "@flagsmith/nodejs": "^9.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.4.0"
+  }
+}
