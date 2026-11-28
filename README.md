@@ -70,7 +70,25 @@ A note on our own simulator: its behaviour model, run on 50,000 shoppers per var
 |---|---|
 | ![Control checkout](docs/screenshots/app-control.png) | ![Variation checkout](docs/screenshots/app-load-priced.png) |
 
-Experiment results from Flagsmith (`npm run experiment:results`):
+### Experiment results in the Flagsmith dashboard
+
+The running experiment: hypothesis, flag, primary metric, 50/50 rollout and the headline result (820 shoppers enrolled, `load_priced` winning, +83.0%, >99% chance to be best):
+
+![Flagsmith experiment overview](docs/screenshots/flagsmith-experiment-overview.png)
+
+Analysis of the primary metric: each variant's exposures, off-peak order rate, lift, 95% credible interval and win probability:
+
+![Flagsmith primary metric analysis](docs/screenshots/flagsmith-experiment-analysis.png)
+
+All three metrics, defined in Flagsmith and computed from the PostgreSQL ("Flagsmith database") warehouse:
+
+![Flagsmith metrics](docs/screenshots/flagsmith-metrics.png)
+
+Notice that the dashboard says *"Consider rolling out load_priced to all users."* That advice looks only at the primary metric. The guardrail tells a more careful story, which is why our decision is to keep testing (see [Results](#results)).
+
+### All three metrics, from the Flagsmith results API
+
+This dashboard version (2.295.2) charts the primary metric only. The secondary and guardrail results come from the same Flagsmith results API, printed by `npm run experiment:results`:
 
 ```
 PRIMARY: Off-peak slot chosen (occurrence of offpeak_slot_chosen, expected increase)
