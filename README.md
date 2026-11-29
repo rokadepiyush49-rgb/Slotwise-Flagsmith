@@ -6,6 +6,8 @@ Slotwise is a 20-second demo grocery checkout. You get a basket and a choice of 
 
 Built for the [Flagsmith hackathon](https://www.wemakedevs.org/hackathons/flagsmith), **Track 01: Test Something Real**.
 
+🎬 **Walkthrough film (35 s):** [docs/slotwise-walkthrough.mp4](docs/slotwise-walkthrough.mp4). It's rendered from code in [`video/`](video/): a GSAP timeline, captured frame by frame in headless Chrome and encoded with ffmpeg. The music and sound effects are synthesised, and the shopper events shown in it are real rows from the simulation run.
+
 > **Honest up front:** the orders are hypothetical (nothing is ordered, no money changes hands), the traffic in the results below is **simulated**, and contribution (profit per order) is an **estimate** from a cost model published below. See [Honest limits](#honest-limits).
 
 ---
@@ -326,6 +328,12 @@ slotwise/
 │   ├── simulate.mjs          # simulated shoppers through the Node SDK
 │   └── lib/flagsmith-api.mjs # tiny Admin API client
 ├── results/latest.json       # raw results from Flagsmith
+├── video/                    # the walkthrough film, as code (npm run video)
+│   ├── walkthrough.html/.js  # scenes and motion (GSAP timeline)
+│   ├── render.mjs            # headless Chrome → frames → ffmpeg
+│   ├── music.mjs             # synthesised music and sound effects
+│   ├── mix.mjs, retime.mjs   # final mix; re-time to a voiceover
+│   └── voiceover.md          # narration script
 ├── docs/screenshots/
 └── flagsmith/docker-compose.yml
 ```

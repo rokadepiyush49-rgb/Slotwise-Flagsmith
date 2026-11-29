@@ -7,3 +7,5 @@ flagsmith/.admin.env
 flagsmith/.state.json
 .DS_Store
 .claude/
+video/out/
+video/cues.json
