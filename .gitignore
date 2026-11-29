@@ -9,3 +9,4 @@ flagsmith/.state.json
 .claude/
 video/out/
 video/cues.json
+submission/
